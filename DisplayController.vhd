@@ -31,13 +31,12 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity DisplayController is
 	 generic (	PRC_SPD			: INTEGER	:= 100e6;
-					DISPLAY_N		: INTEGER	:= 4
+				DISPLAY_N		: INTEGER	:= 4
 			);
-    Port ( 	input : in  STD_LOGIC_VECTOR ((DISPLAY_N * 6) - 1 downto 0);
+    Port ( 	input : in  STD_LOGIC_VECTOR ((DISPLAY_N * 7) - 1 downto 0);
 				clk 	: in 	STD_LOGIC;
 				rst 	: in  STD_LOGIC;				
-				
-				disp	: out STD_LOGIC_VECTOR (6 downto 0);
+				disp	: out STD_LOGIC_VECTOR(6 downto 0);
 				ctrl	: out STD_LOGIC_VECTOR (3 downto 0)
 				);
 end DisplayController;
@@ -45,8 +44,8 @@ end DisplayController;
 architecture Behavioral of DisplayController is
 	-- Constantes
 	constant S_CICLE 		:	integer := PRC_SPD;
-	--constant MUX_TIMER 	:	integer := 50e3; -- Para fins de implementação
-	constant MUX_TIMER 	:	integer := 10;  -- Para fins de simulação
+	constant MUX_TIMER 	:	integer := 20e3; -- Para fins de implementação
+	--constant MUX_TIMER 	:	integer := 10;  -- Para fins de simulação
 	
 	-- Signals
 	signal muxcount	: integer range 0 to MUX_TIMER := 0;
@@ -71,9 +70,9 @@ begin
 			
 			-- verifica o caso do primeiro mult
 			if dispmult = 0 then
-				dispout(5 downto 0) <= input (5 downto 0); -- Seleciona a primeira fatia
+				dispout(6 downto 0) <= input (6 downto 0); -- Seleciona a primeira fatia
 			else
-				dispout(5 downto 0) <= input ((dispmult +1 ) * 6 - 1 downto dispmult * 6); -- Seleciona a fatia especificada 
+				dispout(6 downto 0) <= input ((dispmult +1 ) * 7 - 1 downto dispmult * 7); -- Seleciona a fatia especificada 
 			end if;
 			
 							-- Troca de display
